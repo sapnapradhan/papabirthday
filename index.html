@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Hero's Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Cinzel', serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* PAGE 1 STYLES */
+        #page1 {
+            background: #000;
+            transition: background 3s ease;
+        }
+
+        #page1.stars-bg {
+            background: radial-gradient(ellipse at center, #0a1628 0%, #000000 100%);
+        }
+
+        .story-container {
+            text-align: center;
+            padding: 40px;
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .story-line {
+            font-size: 2.2rem;
+            line-height: 1.8;
+            margin: 40px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            color: #e8e8e8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .story-line.visible {
+            animation: fadeInUp 2s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-question {
+            font-size: 3rem;
+            margin: 60px 0 50px 0;
+            opacity: 0;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .hero-question.visible {
+            animation: fadeInGlow 2s ease forwards, glow 2s ease-in-out infinite alternate 2s;
+        }
+
+        @keyframes fadeInGlow {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+            }
+            to {
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 50px auto;
+            max-width: 600px;
+            opacity: 0;
+        }
+
+        .options-container.visible {
+            animation: fadeIn 1.5s ease forwards 0.5s;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .option-btn {
+            padding: 25px 40px;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 25px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.6);
+            border-color: #ffed4e;
+            color: #ffed4e;
+        }
+
+        .option-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .correct-message {
+            opacity: 0;
+            margin-top: 50px;
+        }
+
+        .correct-message.visible {
+            animation: correctReveal 3s ease forwards;
+        }
+
+        @keyframes correctReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .correct-text {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+        }
+
+        .hero-reveal {
+            font-size: 2.5rem;
+            color: #e8e8e8;
+            line-height: 1.8;
+            letter-spacing: 1px;
+        }
+
+        .hero-reveal strong {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.2rem;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 3s ease;
+        }
+
+        .stars.visible {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* PAGE 2 STYLES */
+        #page2 {
+            background: linear-gradient(to bottom, #0a1628 0%, #1a3a5c 50%, #ffa500 100%);
+            display: none;
+        }
+
+        #page2.active {
+            display: flex;
+        }
+
+        .tribute-container {
+            text-align: center;
+            padding: 60px 40px;
+            max-width: 1000px;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInPage 2s ease forwards 1s;
+        }
+
+        @keyframes fadeInPage {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .main-heading {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            line-height: 1.4;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9));
+            }
+        }
+
+        .tribute-text {
+            font-size: 1.8rem;
+            line-height: 2.2;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .tribute-text strong {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .final-message {
+            font-size: 2.5rem;
+            margin-top: 60px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffd700 50%, #4ecdc4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: rainbowGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes rainbowGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.8));
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: explode 2s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 6s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Superman Silhouette */
+        .hero-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 400px;
+            opacity: 0.1;
+            background: linear-gradient(to top, rgba(255, 215, 0, 0.3), transparent);
+            clip-path: polygon(50% 0%, 60% 20%, 70% 20%, 65% 40%, 75% 50%, 70% 70%, 75% 100%, 55% 100%, 50% 80%, 45% 100%, 25% 100%, 30% 70%, 25% 50%, 35% 40%, 30% 20%, 40% 20%);
+            animation: silhouetteGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes silhouetteGlow {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Transition Effect */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.8) 0%, rgba(30, 60, 114, 0.9) 50%, rgba(0, 0, 0, 1) 100%);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease;
+        }
+
+        .page-transition.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .story-line {
+                font-size: 1.5rem;
+            }
+            .hero-question {
+                font-size: 2rem;
+            }
+            .option-btn {
+                font-size: 1.3rem;
+                padding: 20px 25px;
+            }
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            .main-heading {
+                font-size: 2.2rem;
+            }
+            .tribute-text {
+                font-size: 1.3rem;
+            }
+            .final-message {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="transition"></div>
+
+    <!-- PAGE 1 -->
+    <div class="page" id="page1">
+        <div class="stars" id="stars"></div>
+        <div class="story-container">
+            <div class="story-line" id="line1">Every child grows up hearing stories about heroes...</div>
+            <div class="story-line" id="line2">Some heroes wear capes.</div>
+            <div class="story-line" id="line3">But mine never needed one.</div>
+            <div class="story-line" id="line4">He stood beside me when I was scared.</div>
+            <div class="story-line" id="line5">He believed in me when I doubted myself.</div>
+            <div class="story-line" id="line6">He carried the world silently on his shoulders...</div>
+            
+            <div class="hero-question" id="question">Who is my greatest hero?</div>
+            
+            <div class="options-container" id="options">
+                <button class="option-btn" onclick="selectHero()"><span>My Father</span></button>
+                <button class="option-btn" onclick="selectHero()"><span>My Poppins</span></button>
+                <button class="option-btn" onclick="selectHero()"><span>My Pops</span></button>
+                <button class="option-btn" onclick="selectHero()"><span>My Papa</span></button>
+            </div>
+
+            <div class="correct-message" id="correctMsg">
+                <div class="correct-text">Correct.</div>
+                <div class="hero-reveal">The hero of my life has always been <strong>YOU</strong>.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+        <div class="hero-silhouette"></div>
+        <div class="tribute-container">
+            <h1 class="main-heading">Happy Birthday To The Man Who Became My Sky 🦸‍♂️💙</h1>
+            
+            <p class="tribute-text">You are not just my father.</p>
+            <p class="tribute-text">You are my strength when I feel weak.</p>
+            <p class="tribute-text">You are my calm in every storm.</p>
+            <p class="tribute-text">You are the voice that reminds me I can do anything.</p>
+            
+            <p class="tribute-text">You never asked for applause.</p>
+            <p class="tribute-text">You never asked for recognition.</p>
+            <p class="tribute-text">Yet you gave everything — quietly, selflessly, endlessly.</p>
+            
+            <p class="tribute-text">Every sacrifice you made,</p>
+            <p class="tribute-text">Every silent worry you carried,</p>
+            <p class="tribute-text">Every dream you put aside for mine —</p>
+            <p class="tribute-text"><strong>I see it. I feel it. I am grateful for it.</strong></p>
+            
+            <p class="tribute-text">You are the reason I stand tall.</p>
+            <p class="tribute-text">You are the reason I believe in myself.</p>
+            <p class="tribute-text">You are the safest place my heart knows.</p>
+            
+            <p class="tribute-text">If the world ever writes a book about heroes,</p>
+            <p class="tribute-text">It should start with your name.</p>
+            
+            <p class="tribute-text">You deserve all the happiness in the universe.</p>
+            <p class="tribute-text">All the success.</p>
+            <p class="tribute-text">All the peace.</p>
+            <p class="tribute-text">All the love you have given multiplied a thousand times.</p>
+            
+            <div class="final-message">My first hero. My forever hero. My Superman. 💙</div>
+        </div>
+    </div>
+
+    <script>
+        // PAGE 1 SEQUENCE
+        let currentLine = 0;
+        const lines = ['line1', 'line2', 'line3', 'line4', 'line5', 'line6'];
+        const delays = [2000, 4000, 6000, 9000, 11500, 14000];
+
+        function showStoryLine(lineId, delay) {
+            setTimeout(() => {
+                document.getElementById(lineId).classList.add('visible');
+            }, delay);
+        }
+
+        // Start story sequence
+        lines.forEach((lineId, index) => {
+            showStoryLine(lineId, delays[index]);
+        });
+
+        // Show stars background after line 3
+        setTimeout(() => {
+            document.getElementById('page1').classList.add('stars-bg');
+            document.getElementById('stars').classList.add('visible');
+            createStars();
+        }, 7000);
+
+        // Show question
+        setTimeout(() => {
+            document.getElementById('question').classList.add('visible');
+        }, 16500);
+
+        // Show options
+        setTimeout(() => {
+            document.getElementById('options').classList.add('visible');
+        }, 18000);
+
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Handle hero selection
+        function selectHero() {
+            // Hide options
+            document.getElementById('options').style.opacity = '0';
+            document.getElementById('question').style.opacity = '0';
+            
+            // Show correct message
+            setTimeout(() => {
+                document.getElementById('correctMsg').classList.add('visible');
+            }, 1000);
+
+            // Transition to page 2
+            setTimeout(() => {
+                const transition = document.getElementById('transition');
+                transition.classList.add('active');
+                
+                setTimeout(() => {
+                    document.getElementById('page1').style.display = 'none';
+                    document.getElementById('page2').classList.add('active');
+                    
+                    setTimeout(() => {
+                        transition.classList.remove('active');
+                        startPage2Effects();
+                    }, 1000);
+                }, 2000);
+            }, 5000);
+        }
+
+        // PAGE 2 EFFECTS
+        function startPage2Effects() {
+            createSparkles();
+            createFireworks();
+            createHearts();
+        }
+
+        function createSparkles() {
+            const page2 = document.getElementById('page2');
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.bottom = '0';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                page2.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 4000);
+            }, 300);
+        }
+
+        function createFireworks() {
+            const page2 = document.getElementById('page2');
+            setInterval(() => {
+                const centerX = Math.random() * 100;
+                const centerY = Math.random() * 50 + 10;
+                
+                for (let i = 0; i < 12; i++) {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = centerX + '%';
+                    firework.style.top = centerY + '%';
+                    
+                    const angle = (i * 30) * Math.PI / 180;
+                    const distance = 100;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    firework.style.setProperty('--tx', tx + 'px');
+                    firework.style.setProperty('--ty', ty + 'px');
+                    
+                    const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ffed4e'];
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    page2.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 2000);
+                }
+            }, 2000);
+        }
+
+        function createHearts() {
+            const page2 = document.getElementById('page2');
+            const hearts = ['❤️', '💙', '💛', '🎂', '🎉'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                page2.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 6000);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
